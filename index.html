@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masai Live - Student Feedback Portal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Stars & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-text">MASAI</span>
+                <span class="logo-badge">LIVE</span>
+            </div>
+            <h1>Student Feedback Portal</h1>
+            <p class="subtitle">Your reviews help us build a better learning experience. Share your thoughts with us!</p>
+        </header>
+
+        <div class="content-grid">
+            <!-- Feedback Form Card -->
+            <section class="card glassmorphism-card feedback-form-section">
+                <h2>Share Your Experience</h2>
+                <form id="feedbackForm" novalidate>
+                    <!-- Form Status Message -->
+                    <div id="formStatus" class="status-message hide"></div>
+
+                    <!-- Name Field -->
+                    <div class="form-group">
+                        <label for="studentName">Student Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="studentName" name="studentName" required placeholder="e.g. Jane Doe">
+                        </div>
+                        <span class="error-text" id="nameError">Name is required</span>
+                    </div>
+
+                    <!-- Email Field -->
+                    <div class="form-group">
+                        <label for="studentEmail">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="studentEmail" name="studentEmail" required placeholder="e.g. jane@example.com">
+                        </div>
+                        <span class="error-text" id="emailError">Please enter a valid email address</span>
+                    </div>
+
+                    <!-- Star Rating Field -->
+                    <div class="form-group">
+                        <label>Overall Rating</label>
+                        <div class="rating-container">
+                            <div class="star-rating" id="starRating">
+                                <button type="button" class="star-btn" data-value="1" aria-label="1 Star"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="star-btn" data-value="2" aria-label="2 Stars"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="star-btn" data-value="3" aria-label="3 Stars"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="star-btn" data-value="4" aria-label="4 Stars"><i class="fa-regular fa-star"></i></button>
+                                <button type="button" class="star-btn" data-value="5" aria-label="5 Stars"><i class="fa-regular fa-star"></i></button>
+                            </div>
+                            <span class="rating-label" id="ratingValueLabel">Select rating</span>
+                        </div>
+                        <input type="hidden" id="overallRating" name="overallRating" value="" required>
+                        <span class="error-text" id="ratingError">Please choose a rating level</span>
+                    </div>
+
+                    <!-- Experience Description Field -->
+                    <div class="form-group">
+                        <label for="overallExperience">Overall Experience</label>
+                        <div class="input-wrapper text-area-wrapper">
+                            <i class="fa-regular fa-message input-icon textarea-icon"></i>
+                            <textarea id="overallExperience" name="overallExperience" rows="4" required placeholder="Describe your overall experience at Masai..."></textarea>
+                        </div>
+                        <span class="error-text" id="experienceError">Experience description is required</span>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span>Submit Feedback</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Live Feedback Stream Section -->
+            <section class="card glassmorphism-card feedback-list-section">
+                <div class="section-header">
+                    <h2>Recent Submissions</h2>
+                    <span class="live-indicator">
+                        <span class="dot"></span> LIVE
+                    </span>
+                </div>
+                
+                <div class="feedbacks-container" id="feedbacksContainer">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading feedbacks...</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
